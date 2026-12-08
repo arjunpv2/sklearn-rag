@@ -1,0 +1,9 @@
+requests
+beautifulsoup4
+sentence-transformers
+chromadb
+rank_bm25
+fastapi
+uvicorn
+python-dotenv
+pytest
