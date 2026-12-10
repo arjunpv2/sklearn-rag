@@ -22,6 +22,24 @@ MIN_CHARS = 40  # skip sections with almost no text
 def clean(text):
     return re.sub(r"\s+", " ", text).strip()
 
+def table_to_text(table):
+    rows = []
+    for tr in table.find_all("tr"):
+        cells = [clean(c.get_text(" ")) for c in tr.find_all(["th", "td"])]
+        if cells:
+            rows.append(cells)
+    if not rows:
+        return ""
+    header, body = rows[0], rows[1:]
+    if not body:
+        return " | ".join(header)
+    lines = []
+    for row in body:
+        if len(row) == len(header):
+            lines.append("; ".join(f"{h}: {v}" for h, v in zip(header, row)))
+        else:  # irregular row (merged cells): keep the text, drop the labels
+            lines.append(" | ".join(row))
+    return "\n".join(lines)
 
 def parse_page(path):
     soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
@@ -67,7 +85,7 @@ def parse_page(path):
             elif child.name in ("p", "dl"):
                 buf.append(clean(child.get_text()))
             elif child.name == "table":
-                buf.append(clean(child.get_text(" ")))
+                buf.append(table_to_text(child))
             elif child.name in ("ul", "ol"):
                 for li in child.find_all("li", recursive=False):
                     buf.append("- " + clean(li.get_text()))
