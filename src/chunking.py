@@ -5,8 +5,8 @@ from pathlib import Path
 
 SECTIONS_FILE = Path("data/processed/sections.jsonl")
 OUT_DIR = Path("data/processed")
-CHUNK_SIZE = 1500  # characters; same limit for both strategies
-OVERLAP = 200
+CHUNK_SIZE = 1000  # characters; same limit for both strategies
+OVERLAP = 150
 SEPARATORS = ["\n\n", "\n", ". ", " "]
 
 
